@@ -5,8 +5,16 @@ h1{margin:0;font-size:24px;letter-spacing:2px}h1 span{color:#ffd400}a{color:#ffd
 .f{padding:16px 32px;display:flex;gap:10px;flex-wrap:wrap}input,select,textarea{background:#16161d;color:#eee;border:1px solid #2a2a35;padding:10px 12px;border-radius:8px;font:inherit}
 .list{padding:8px 32px 40px;display:grid;gap:10px}
 .beat{display:grid;grid-template-columns:64px 1fr auto auto;gap:16px;align-items:center;background:#14141b;border-radius:12px;padding:10px 14px}
-.cov{width:64px;height:64px;border-radius:8px;object-fit:cover;background:#222}.t{font-weight:600}.m{color:#888;font-size:13px;margin-top:4px}
+.cov{width:64px;height:64px;border-radius:8px;background:#222 center/cover no-repeat}
+.logo{color:inherit;text-decoration:none}html{scroll-behavior:smooth}.t{font-weight:600}.m{color:#888;font-size:13px;margin-top:4px}
 button,.btn{background:#ffd400;color:#000;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
 .play{background:#262633;color:#fff;border-radius:50%;width:40px;height:40px;padding:0}
 .box{max-width:640px;margin:24px auto;padding:0 20px;display:grid;gap:10px}.note{color:#999;font-size:14px}
 @media(max-width:600px){.beat{grid-template-columns:48px 1fr auto}.beat .buy{grid-column:1/-1}.cov{width:48px;height:48px}}
+
+.hero2{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:56px 32px;background:#000;isolation:isolate}
+.hbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;z-index:-2;background:#000}
+.hshade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 55%),linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 100%);z-index:-1}
+.hc{max-width:620px;position:relative}.big{font-size:clamp(72px,18vw,170px);font-weight:900;letter-spacing:4px;line-height:1;color:#f4f1ff;text-shadow:0 0 28px rgba(120,170,255,.45)}.big span{color:#ffd400;text-shadow:0 0 22px rgba(255,212,0,.5)}
+.hero2 h2{font-size:clamp(22px,4vw,34px);margin:10px 0}.hero2 p{color:#c6c1e0;margin:0 0 22px}
+@media(max-aspect-ratio:1/1){.hero2{align-items:flex-start;padding-top:48px}.hbg{object-position:center bottom}}

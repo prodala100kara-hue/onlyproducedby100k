@@ -1,12 +1,22 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>100K · Beats</title><link rel="stylesheet" href="style.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script></head><body>
-<header><h1>100<span>K</span></h1><nav><a href="#licences">Licences</a> · <a id="contact">Contact</a></nav></header>
-<div class="hero"><h2>Type beats trap, afro &amp; drill</h2><p>Écoute, choisis ta licence, contacte-moi.</p></div>
+<header><h1><a href="./" class="logo" id="logo" aria-label="Accueil">100<span>K</span></a></h1><nav><a href="#beats">Beats</a> · <a href="#licences">Licences</a> · <a href="#contact">Contact</a></nav></header>
+<section class="hero2" id="top">
+<video id="hv" class="hbg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+<div class="hshade"></div>
+<div class="hc"><div class="big">100<span>K</span></div><h2>Type beats trap, afro &amp; drill</h2><p>Écoute, choisis ta licence, contacte-moi.</p><a class="btn" href="#beats">Écouter les beats</a></div>
+</section>
+
+
 <div class="f"><input id="q" placeholder="Rechercher…"><select id="g"><option value="">Tous les genres</option></select></div>
-<div class="list" id="l"></div>
+<div class="list" id="beats"><div id="l" style="display:grid;gap:10px"></div></div>
 <div class="box" id="licences"><h3>Licences</h3><div id="lic" class="note"></div></div>
-<audio id="a"></audio>
+<div class="box" id="contact"><h3>Contact</h3>
+<p class="note">Une question, un beat sur mesure, une licence exclusive ? Écris-moi.</p>
+<p><a class="btn" id="mail" href="#">Email</a> <a class="btn" href="https://www.instagram.com/100kara.lacelle/" target="_blank" rel="noopener">Instagram @100kara.lacelle</a> <a class="btn" href="https://youtube.com/@100karaalacelle" target="_blank" rel="noopener">YouTube</a></p></div>
+<footer class="note" style="text-align:center;padding:24px">© 100K</footer>
+<audio id="a" preload="none"></audio>
 <script>
 const C=window.CONFIG;let beats=[],lics=[];
 const demo=[["Big Mansion",142,"F#m","Trap"],["Savage",150,"Dm","Drill"],["Rampage",144,"Gm","Drill"],["Mink",128,"Am","Afro"]].map((b,i)=>({id:i,title:b[0],bpm:b[1],musical_key:b[2],genre:b[3],cover_url:null,preview_url:null,price:19.99}));
@@ -20,9 +30,21 @@ async function load(){
  document.getElementById('lic').innerHTML=lics.map(l=>`<p><b>${l.name}</b> · ${(l.default_price_cents/100).toFixed(2)} ${C.CURRENCY} · ${l.files}</p>`).join('');render();}
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function render(){const q=document.getElementById('q').value.toLowerCase(),f=document.getElementById('g').value;
- document.getElementById('l').innerHTML=beats.filter(b=>(!f||b.genre==f)&&b.title.toLowerCase().includes(q)).map(b=>`<div class="beat"><div class="cov" ${b.cover_url?`style="background:url('${encodeURI(b.cover_url)}') center/cover"`:''}></div><div><div class="t">${esc(b.title)}</div><div class="m">${esc(b.bpm)} BPM · ${esc(b.musical_key)} · ${esc(b.genre)}</div></div><button class="play" data-u="${esc(b.preview_url||'')}">▶</button><a class="btn buy" href="mailto:${C.CONTACT_EMAIL}?subject=${encodeURIComponent('Beat: '+b.title)}">À partir de ${b.price.toFixed(2)} ${C.CURRENCY}</a></div>`).join('')}
+ document.getElementById('l').innerHTML=beats.filter(b=>(!f||b.genre==f)&&b.title.toLowerCase().includes(q)).map(b=>`<div class="beat"><div class="cov" ${b.cover_url?`style="background-image:url(&quot;${esc(b.cover_url)}&quot;)"`:''}></div><div><div class="t">${esc(b.title)}</div><div class="m">${esc(b.bpm)} BPM · ${esc(b.musical_key)} · ${esc(b.genre)}</div></div><button class="play" data-u="${esc(b.preview_url||'')}" aria-label="Lecture">▶</button><a class="btn buy" href="mailto:${C.CONTACT_EMAIL}?subject=${encodeURIComponent('Beat: '+b.title)}">À partir de ${b.price.toFixed(2)} ${C.CURRENCY}</a></div>`).join('')}
 document.getElementById('q').oninput=render;document.getElementById('g').onchange=render;
-document.getElementById('contact').href='mailto:'+C.CONTACT_EMAIL;
-document.addEventListener('click',e=>{const p=e.target.closest('.play');if(!p||!p.dataset.u)return;const a=document.getElementById('a');a.src=p.dataset.u;a.play()});
+document.getElementById('mail').href='mailto:'+C.CONTACT_EMAIL;document.getElementById('mail').textContent=C.CONTACT_EMAIL;
+const au=document.getElementById('a');let cur=null;
+function reset(){document.querySelectorAll('.play').forEach(p=>p.textContent='▶')}
+au.addEventListener('ended',()=>{reset();cur=null});au.addEventListener('pause',reset);
+au.addEventListener('play',()=>{reset();document.querySelectorAll('.play').forEach(p=>{if(p.dataset.u===cur)p.textContent='⏸'})});
+document.addEventListener('click',e=>{const p=e.target.closest('.play');if(!p||!p.dataset.u)return;
+ if(cur===p.dataset.u&&!au.paused){au.pause();return}
+ if(cur!==p.dataset.u){cur=p.dataset.u;au.src=cur}au.play()});
+document.getElementById('logo').addEventListener('click',e=>{e.preventDefault();au.pause();document.getElementById('q').value='';document.getElementById('g').value='';render();window.scrollTo({top:0,behavior:'smooth'});history.replaceState(null,'',location.pathname)});
+(function(){const v=document.getElementById('hv');
+ const tall=matchMedia('(max-aspect-ratio: 1/1)').matches;const k=tall?'tall':'wide';
+ v.poster='media/poster-'+k+'.jpg';
+ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData);
+ if(!calm){v.src='media/hero-'+k+'.mp4';v.play().catch(()=>{})}})();
 load();
 </script></body></html>

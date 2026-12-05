@@ -11,10 +11,11 @@ const C=window.CONFIG;if(!C.SUPABASE_URL){document.getElementById('msg').textCon
 const s=C.SUPABASE_URL?supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY):null;
 document.getElementById('go').onclick=async()=>{const r=await s.auth.signInWithPassword({email:em.value,password:pw.value});
  if(r.error){msg.textContent=r.error.message;return}login.style.display='none';up.style.display='grid'};
+const safe=n=>n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9._-]+/g,'-').replace(/-+/g,'-');
 const slug=t=>t.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 up.onsubmit=async e=>{e.preventDefault();const f=new FormData(up),t=f.get('title'),sl=slug(t)+'-'+Date.now().toString(36);m2.textContent='Envoi…';
  const put=async(file,p)=>{if(!file||!file.size)return null;const r=await s.storage.from('previews').upload(p,file,{upsert:true});if(r.error)throw r.error;return s.storage.from('previews').getPublicUrl(p).data.publicUrl};
- try{const pv=await put(f.get('preview'),sl+'/preview-'+f.get('preview').name),cv=await put(f.get('cover'),sl+'/cover-'+f.get('cover').name);
+ try{const pv=await put(f.get('preview'),sl+'/preview-'+safe(f.get('preview').name)),cv=await put(f.get('cover'),sl+'/cover-'+safe(f.get('cover').name));
  const r=await s.from('beats').insert({title:t,slug:sl,bpm:+f.get('bpm')||null,musical_key:f.get('musical_key'),genre:f.get('genre'),preview_url:pv,cover_url:cv,published:true});
  if(r.error)throw r.error;m2.textContent='Publié ✔';up.reset()}catch(x){m2.textContent='Erreur: '+x.message}};
 </script></body></html>
