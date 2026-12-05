@@ -1,0 +1,20 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin · 100K</title><link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script></head><body>
+<header><h1>100<span>K</span> admin</h1><a href="index.html">Site</a></header>
+<div class="box" id="login"><h3>Connexion</h3><input id="em" type="email" placeholder="email"><input id="pw" type="password" placeholder="mot de passe"><button id="go">Se connecter</button><div class="note" id="msg"></div></div>
+<form class="box" id="up" style="display:none"><h3>Ajouter un beat</h3>
+<input name="title" placeholder="Titre" required><input name="bpm" type="number" placeholder="BPM"><input name="musical_key" placeholder="Tonalité (ex: Gm)"><input name="genre" placeholder="Genre (Trap, Drill, Afro)">
+<label class="note">Cover (image)<input name="cover" type="file" accept="image/*"></label><label class="note">Preview MP3 (tagué)<input name="preview" type="file" accept="audio/*" required></label>
+<button>Publier</button><div class="note" id="m2"></div></form>
+<script>
+const C=window.CONFIG;if(!C.SUPABASE_URL){document.getElementById('msg').textContent='Renseigne config.js (URL + clé anon Supabase).'}
+const s=C.SUPABASE_URL?supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY):null;
+document.getElementById('go').onclick=async()=>{const r=await s.auth.signInWithPassword({email:em.value,password:pw.value});
+ if(r.error){msg.textContent=r.error.message;return}login.style.display='none';up.style.display='grid'};
+const slug=t=>t.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+up.onsubmit=async e=>{e.preventDefault();const f=new FormData(up),t=f.get('title'),sl=slug(t)+'-'+Date.now().toString(36);m2.textContent='Envoi…';
+ const put=async(file,p)=>{if(!file||!file.size)return null;const r=await s.storage.from('previews').upload(p,file,{upsert:true});if(r.error)throw r.error;return s.storage.from('previews').getPublicUrl(p).data.publicUrl};
+ try{const pv=await put(f.get('preview'),sl+'/preview-'+f.get('preview').name),cv=await put(f.get('cover'),sl+'/cover-'+f.get('cover').name);
+ const r=await s.from('beats').insert({title:t,slug:sl,bpm:+f.get('bpm')||null,musical_key:f.get('musical_key'),genre:f.get('genre'),preview_url:pv,cover_url:cv,published:true});
+ if(r.error)throw r.error;m2.textContent='Publié ✔';up.reset()}catch(x){m2.textContent='Erreur: '+x.message}};
+</script></body></html>

@@ -1,0 +1,28 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>100K · Beats</title><link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script></head><body>
+<header><h1>100<span>K</span></h1><nav><a href="#licences">Licences</a> · <a id="contact">Contact</a></nav></header>
+<div class="hero"><h2>Type beats trap, afro &amp; drill</h2><p>Écoute, choisis ta licence, contacte-moi.</p></div>
+<div class="f"><input id="q" placeholder="Rechercher…"><select id="g"><option value="">Tous les genres</option></select></div>
+<div class="list" id="l"></div>
+<div class="box" id="licences"><h3>Licences</h3><div id="lic" class="note"></div></div>
+<audio id="a"></audio>
+<script>
+const C=window.CONFIG;let beats=[],lics=[];
+const demo=[["Big Mansion",142,"F#m","Trap"],["Savage",150,"Dm","Drill"],["Rampage",144,"Gm","Drill"],["Mink",128,"Am","Afro"]].map((b,i)=>({id:i,title:b[0],bpm:b[1],musical_key:b[2],genre:b[3],cover_url:null,preview_url:null,price:19.99}));
+const demoLic=[{name:"MP3",files:"MP3 tagué",default_price_cents:1999},{name:"WAV",files:"MP3 + WAV",default_price_cents:3999},{name:"Trackout",files:"WAV + pistes",default_price_cents:7999},{name:"Exclusive",files:"Tous fichiers, droits exclusifs",default_price_cents:24999}];
+async function load(){
+ if(C.SUPABASE_URL&&C.SUPABASE_ANON_KEY){const s=supabase.createClient(C.SUPABASE_URL,C.SUPABASE_ANON_KEY);
+  const b=await s.from('beats').select('*').eq('published',true).order('created_at',{ascending:false});
+  const l=await s.from('licenses').select('*').order('id');beats=(b.data||[]).map(x=>({...x,price:(l.data?.[0]?.default_price_cents||1999)/100}));lics=l.data||[];}
+ else{beats=demo;lics=demoLic}
+ const g=document.getElementById('g');[...new Set(beats.map(b=>b.genre).filter(Boolean))].forEach(x=>g.innerHTML+=`<option>${x}</option>`);
+ document.getElementById('lic').innerHTML=lics.map(l=>`<p><b>${l.name}</b> · ${(l.default_price_cents/100).toFixed(2)} ${C.CURRENCY} · ${l.files}</p>`).join('');render();}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function render(){const q=document.getElementById('q').value.toLowerCase(),f=document.getElementById('g').value;
+ document.getElementById('l').innerHTML=beats.filter(b=>(!f||b.genre==f)&&b.title.toLowerCase().includes(q)).map(b=>`<div class="beat"><div class="cov" ${b.cover_url?`style="background:url('${encodeURI(b.cover_url)}') center/cover"`:''}></div><div><div class="t">${esc(b.title)}</div><div class="m">${esc(b.bpm)} BPM · ${esc(b.musical_key)} · ${esc(b.genre)}</div></div><button class="play" data-u="${esc(b.preview_url||'')}">▶</button><a class="btn buy" href="mailto:${C.CONTACT_EMAIL}?subject=${encodeURIComponent('Beat: '+b.title)}">À partir de ${b.price.toFixed(2)} ${C.CURRENCY}</a></div>`).join('')}
+document.getElementById('q').oninput=render;document.getElementById('g').onchange=render;
+document.getElementById('contact').href='mailto:'+C.CONTACT_EMAIL;
+document.addEventListener('click',e=>{const p=e.target.closest('.play');if(!p||!p.dataset.u)return;const a=document.getElementById('a');a.src=p.dataset.u;a.play()});
+load();
+</script></body></html>
