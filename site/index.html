@@ -1,20 +1,25 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>100K · Beats</title><link rel="stylesheet" href="style.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script></head><body>
-<header><h1><a href="./" class="logo" id="logo" aria-label="Accueil">100<span>K</span></a></h1><nav><a href="#beats">Beats</a> · <a href="#licences">Licences</a> · <a href="#contact">Contact</a></nav></header>
-<section class="hero2" id="top">
-<video id="hv" class="hbg" muted loop playsinline preload="metadata" aria-hidden="true"></video>
-<div class="hshade"></div>
-<div class="hc"><div class="big">100<span>K</span></div><h2>Type beats trap, afro &amp; drill</h2><p>Écoute, choisis ta licence, contacte-moi.</p><a class="btn" href="#beats">Écouter les beats</a></div>
+<header><h1><a href="./" class="logo" id="logo" aria-label="Accueil">100<span>K</span></a></h1><nav><a href="#/beats">Beats</a> · <a href="#/licences">Licences</a> · <a href="#/contact">Contact</a></nav></header>
+<div id="v-home"><section class="hero2" id="top">
+<div class="strip" aria-hidden="true"><div class="trk"><div class="col"><div class="tl v"><video muted loop playsinline preload="metadata" poster="media/t1.jpg" src="media/t1.mp4"></video></div></div><div class="col"><div class="tl h"><video muted loop playsinline preload="metadata" poster="media/t3.jpg" src="media/t3.mp4"></video></div><div class="tl h"><video muted loop playsinline preload="metadata" poster="media/t4.jpg" src="media/t4.mp4"></video></div></div><div class="col"><div class="tl v"><video muted loop playsinline preload="metadata" poster="media/t2.jpg" src="media/t2.mp4"></video></div></div><div class="col"><div class="tl h"><video muted loop playsinline preload="metadata" poster="media/t5.jpg" src="media/t5.mp4"></video></div><div class="tl h"><video muted loop playsinline preload="metadata" poster="media/t6.jpg" src="media/t6.mp4"></video></div></div><div class="col"><div class="tl v"><video muted loop playsinline preload="metadata" poster="media/t7.jpg" src="media/t7.mp4"></video></div></div><div class="col"><div class="tl v"><video muted loop playsinline preload="metadata" poster="media/t1.jpg" src="media/t1.mp4"></video></div></div><div class="col"><div class="tl h"><video muted loop playsinline preload="metadata" poster="media/t3.jpg" src="media/t3.mp4"></video></div><div class="tl h"><video muted loop playsinline preload="metadata" poster="media/t4.jpg" src="media/t4.mp4"></video></div></div><div class="col"><div class="tl v"><video muted loop playsinline preload="metadata" poster="media/t2.jpg" src="media/t2.mp4"></video></div></div><div class="col"><div class="tl h"><video muted loop playsinline preload="metadata" poster="media/t5.jpg" src="media/t5.mp4"></video></div><div class="tl h"><video muted loop playsinline preload="metadata" poster="media/t6.jpg" src="media/t6.mp4"></video></div></div><div class="col"><div class="tl v"><video muted loop playsinline preload="metadata" poster="media/t7.jpg" src="media/t7.mp4"></video></div></div></div></div><div class="hshade"></div>
+<div class="hc"><div class="big">100<span>K</span></div><h2>Type beats trap, afro &amp; drill</h2><p>Écoute, choisis ta licence, contacte-moi.</p><a class="btn" href="#/beats">Écouter les beats</a></div>
 </section>
 
 
 <div class="f"><input id="q" placeholder="Rechercher…"><select id="g"><option value="">Tous les genres</option></select></div>
 <div class="list" id="beats"><div id="l" style="display:grid;gap:10px"></div></div>
-<div class="box" id="licences"><h3>Licences</h3><div id="lic" class="note"></div></div>
-<div class="box" id="contact"><h3>Contact</h3>
-<p class="note">Une question, un beat sur mesure, une licence exclusive ? Écris-moi.</p>
+</div>
+<div id="v-licences" class="page" hidden><h2>Licences</h2><p class="note">Choisis la licence qui correspond à ton projet, puis passe au paiement.</p><div id="lcards" class="cards"></div><p class="note" id="lbeat"></p></div>
+<div id="v-contact" class="page" hidden><h2>Contact</h2><p class="note">Une question, un beat sur mesure, une licence exclusive ? Écris-moi.</p>
+<form id="cf" class="form"><input id="cn" placeholder="Ton nom" required><input id="ce" type="email" placeholder="Ton email" required><textarea id="cm" rows="5" placeholder="Ton message" required></textarea><button type="submit">Envoyer par email</button><p class="note">Le bouton ouvre ton application mail avec le message déjà écrit.</p></form>
 <p><a class="btn" id="mail" href="#">Email</a> <a class="btn" href="https://www.instagram.com/100kara.lacelle/" target="_blank" rel="noopener">Instagram @100kara.lacelle</a> <a class="btn" href="https://youtube.com/@100karaalacelle" target="_blank" rel="noopener">YouTube</a></p></div>
+<div id="v-pay" class="page" hidden><h2>Paiement</h2>
+<div class="sum"><label class="note">Beat<select id="pb"></select></label><label class="note">Licence<select id="pl"></select></label><div class="tot">Total : <b id="pt"></b></div></div>
+<div id="pp"></div>
+<ol class="note steps"><li>Clique sur "Payer avec PayPal" : tu paies le montant exact sur PayPal.</li><li>Reviens ici et clique sur "J'ai payé" : un email est prêt avec ta commande.</li><li>Tu reçois tes fichiers par email après vérification du paiement.</li></ol>
+<a class="btn" id="paid" href="#">J'ai payé, envoyer ma commande</a></div>
 <footer class="note" style="text-align:center;padding:24px">© 100K</footer>
 <audio id="a" preload="none"></audio>
 <script>
@@ -27,12 +32,12 @@ async function load(){
   const l=await s.from('licenses').select('*').order('id');beats=(b.data||[]).map(x=>({...x,price:(l.data?.[0]?.default_price_cents||1999)/100}));lics=l.data||[];}
  else{beats=demo;lics=demoLic}
  const g=document.getElementById('g');[...new Set(beats.map(b=>b.genre).filter(Boolean))].forEach(x=>g.innerHTML+=`<option>${x}</option>`);
- document.getElementById('lic').innerHTML=lics.map(l=>`<p><b>${l.name}</b> · ${(l.default_price_cents/100).toFixed(2)} ${C.CURRENCY} · ${l.files}</p>`).join('');render();}
+ fillPay();route();render();}
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function render(){const q=document.getElementById('q').value.toLowerCase(),f=document.getElementById('g').value;
- document.getElementById('l').innerHTML=beats.filter(b=>(!f||b.genre==f)&&b.title.toLowerCase().includes(q)).map(b=>`<div class="beat"><div class="cov" ${b.cover_url?`style="background-image:url(&quot;${esc(b.cover_url)}&quot;)"`:''}></div><div><div class="t">${esc(b.title)}</div><div class="m">${esc(b.bpm)} BPM · ${esc(b.musical_key)} · ${esc(b.genre)}</div></div><button class="play" data-u="${esc(b.preview_url||'')}" aria-label="Lecture">▶</button><a class="btn buy" href="mailto:${C.CONTACT_EMAIL}?subject=${encodeURIComponent('Beat: '+b.title)}">À partir de ${b.price.toFixed(2)} ${C.CURRENCY}</a></div>`).join('')}
+ document.getElementById('l').innerHTML=beats.filter(b=>(!f||b.genre==f)&&b.title.toLowerCase().includes(q)).map(b=>`<div class="beat"><div class="cov" ${b.cover_url?`style="background-image:url(&quot;${esc(b.cover_url)}&quot;)"`:''}></div><div><div class="t">${esc(b.title)}</div><div class="m">${esc(b.bpm)} BPM · ${esc(b.musical_key)} · ${esc(b.genre)}</div></div><button class="play" data-u="${esc(b.preview_url||'')}" aria-label="Lecture">▶</button><a class="btn buy" href="#/licences?beat=${esc(b.id)}">À partir de ${b.price.toFixed(2)} ${C.CURRENCY}</a></div>`).join('')}
 document.getElementById('q').oninput=render;document.getElementById('g').onchange=render;
-document.getElementById('mail').href='mailto:'+C.CONTACT_EMAIL;document.getElementById('mail').textContent=C.CONTACT_EMAIL;
+const MAIL=C.CONTACT_EMAIL;document.getElementById('mail').href='mailto:'+C.CONTACT_EMAIL;document.getElementById('mail').textContent=C.CONTACT_EMAIL;
 const au=document.getElementById('a');let cur=null;
 function reset(){document.querySelectorAll('.play').forEach(p=>p.textContent='▶')}
 au.addEventListener('ended',()=>{reset();cur=null});au.addEventListener('pause',reset);
@@ -40,11 +45,49 @@ au.addEventListener('play',()=>{reset();document.querySelectorAll('.play').forEa
 document.addEventListener('click',e=>{const p=e.target.closest('.play');if(!p||!p.dataset.u)return;
  if(cur===p.dataset.u&&!au.paused){au.pause();return}
  if(cur!==p.dataset.u){cur=p.dataset.u;au.src=cur}au.play()});
-document.getElementById('logo').addEventListener('click',e=>{e.preventDefault();au.pause();document.getElementById('q').value='';document.getElementById('g').value='';render();window.scrollTo({top:0,behavior:'smooth'});history.replaceState(null,'',location.pathname)});
-(function(){const v=document.getElementById('hv');
- const tall=matchMedia('(max-aspect-ratio: 1/1)').matches;const k=tall?'tall':'wide';
- v.poster='media/poster-'+k+'.jpg';
- const calm=matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData);
- if(!calm){v.src='media/hero-'+k+'.mp4';v.play().catch(()=>{})}})();
+document.getElementById('logo').addEventListener('click',e=>{e.preventDefault();au.pause();document.getElementById('q').value='';document.getElementById('g').value='';render();window.scrollTo({top:0,behavior:'smooth'});history.replaceState(null,'',location.pathname);route()});
+(function(){const vs=document.querySelectorAll('.strip video');
+ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(calm){document.querySelector('.trk').style.animation='none';return}
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.play().catch(()=>{});else e.target.pause()}),{threshold:.01});
+ vs.forEach(v=>io.observe(v))})();
+
+const PAYPAL_CLIENT_ID="AUi5E2U-iURNR5M9Aj8zE5Tg5y4KD30N49_-W98we5UfMt2SUNoU5JVAI64DLzfDvOQVkOanfXE4EOnC";/* a remplir: Client ID PayPal (public) = livraison automatique */const PAYPAL_EMAIL="prodala.100kara@gmail.com";const PAYPAL_ME="";/* ex: https://paypal.me/tonpseudo (public, aucun mot de passe) */
+const eur=c=>(c/100).toFixed(2).replace('.',',')+' '+(C.CURRENCY||'€');
+const LD={MP3:"MP3 tagué. Usage non exclusif.",WAV:"MP3 + WAV. Usage non exclusif.",Trackout:"WAV + pistes séparées.",Exclusive:"Tous les fichiers, droits exclusifs."};
+function qs(){const i=location.hash.indexOf('?');return new URLSearchParams(i<0?'':location.hash.slice(i+1))}
+function bt(id){return beats.find(b=>String(b.id)===String(id))}
+function fillPay(){document.getElementById('pb').innerHTML=beats.map(b=>`<option value="${esc(b.id)}">${esc(b.title)}</option>`).join('');document.getElementById('pl').innerHTML=lics.map(l=>`<option value="${esc(l.id??l.name)}">${esc(l.name)} · ${eur(l.default_price_cents)}</option>`).join('');['pb','pl'].forEach(i=>document.getElementById(i).onchange=pay)}
+function lic(id){return lics.find(l=>String(l.id??l.name)===String(id))}
+function pay(){const b=bt(document.getElementById('pb').value),l=lic(document.getElementById('pl').value);if(!b||!l)return;
+ const cents=l.default_price_cents,amt=(cents/100).toFixed(2);document.getElementById('pt').textContent=eur(cents);
+ const ref=`${b.title} - ${l.name}`;
+ document.getElementById('v-pay').classList.toggle('auto',!!PAYPAL_CLIENT_ID);
+ if(PAYPAL_CLIENT_ID){autoPay(b,l,amt,ref);return}
+ const cur=(C.CURRENCY==='€'||!C.CURRENCY)?'EUR':C.CURRENCY;const xc=`https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${encodeURIComponent(PAYPAL_EMAIL)}&item_name=${encodeURIComponent(ref)}&amount=${amt}&currency_code=${cur}&no_shipping=1&no_note=0`;
+ document.getElementById('pp').innerHTML=(!PAYPAL_ME&&PAYPAL_EMAIL)?`<a class="btn pp" target="_blank" rel="noopener" href="${xc}">Payer ${eur(cents)} avec PayPal</a><p class="note">Commande : ${esc(ref)}</p>`:PAYPAL_ME?`<a class="btn pp" target="_blank" rel="noopener" href="${PAYPAL_ME.replace(/\/$/,'')}/${amt}${(C.CURRENCY==='€'||!C.CURRENCY)?'EUR':C.CURRENCY}">Payer ${eur(cents)} avec PayPal</a><p class="note">Écris "${esc(ref)}" dans la note PayPal.</p>`:`<p class="note warn">Paiement PayPal bientôt disponible. En attendant, commande par email avec le bouton ci-dessous.</p>`;
+ document.getElementById('paid').href=`mailto:${MAIL}?subject=${encodeURIComponent('Commande: '+ref)}&body=${encodeURIComponent(`Bonjour, je commande :\nBeat : ${b.title}\nLicence : ${l.name}\nMontant : ${amt} ${C.CURRENCY||'€'}\nMon email pour recevoir les fichiers : \nPayé via PayPal : oui / non`)}`}
+
+let ppLoad=null;
+function ppSdk(){if(window.paypal)return Promise.resolve();return ppLoad||(ppLoad=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(PAYPAL_CLIENT_ID)+'&currency=EUR&intent=capture';s.onload=ok;s.onerror=ko;document.head.appendChild(s)}))}
+async function autoPay(b,l,amt,ref){const box=document.getElementById('pp');box.innerHTML='<p class="note">Chargement du paiement…</p>';
+ try{await ppSdk()}catch(e){box.innerHTML='<p class="note warn">PayPal ne se charge pas. Réessaie ou écris-moi.</p>';return}
+ box.innerHTML='<div id="ppb"></div><p class="note" id="ppm"></p>';
+ paypal.Buttons({style:{layout:'vertical',color:'gold',shape:'rect',label:'pay'},
+  createOrder:(d,a)=>a.order.create({purchase_units:[{description:ref.slice(0,120),amount:{currency_code:'EUR',value:amt}}]}),
+  onApprove:async d=>{const m=document.getElementById('ppm');m.textContent='Paiement reçu, préparation de ton fichier…';
+   try{const r=await fetch(C.SUPABASE_URL+'/functions/v1/deliver',{method:'POST',headers:{'Content-Type':'application/json',apikey:C.SUPABASE_ANON_KEY},body:JSON.stringify({orderID:d.orderID,beatId:b.id,licenseId:l.id})});const j=await r.json();
+    if(j.url){box.innerHTML=`<p><b>Merci !</b> Ton fichier est prêt (lien valable ${j.expires_in_minutes} min).</p><a class="btn" href="${esc(j.url)}">Télécharger ${esc(b.title)} (${esc(l.name)})</a><p class="note">Garde le fichier. Un souci ? Écris-moi avec ton reçu PayPal.</p>`;location.href=j.url}
+    else m.textContent='Paiement bien reçu mais la livraison a échoué. Écris-moi avec ton reçu PayPal, je t\'envoie le fichier.'}
+   catch(e){m.textContent='Paiement bien reçu mais la livraison a échoué. Écris-moi avec ton reçu PayPal, je t\'envoie le fichier.'}},
+  onError:()=>{document.getElementById('ppm').textContent='Le paiement n\'a pas abouti. Aucun montant débité si PayPal n\'a pas confirmé.'}
+ }).render('#ppb')}
+function lcards(){const bid=qs().get('beat'),b=bid&&bt(bid);document.getElementById('lbeat').textContent=b?'Beat choisi : '+b.title:'Aucun beat choisi : tu pourras le sélectionner au paiement.';
+ document.getElementById('lcards').innerHTML=lics.map(l=>`<div class="card"><h3>${esc(l.name)}</h3><div class="pr">${eur(l.default_price_cents)}</div><p class="note">${esc(l.files||'')}</p><a class="btn" href="#/paiement?${bid?'beat='+encodeURIComponent(bid)+'&':''}lic=${encodeURIComponent(l.id??l.name)}">Choisir</a></div>`).join('')}
+function route(){const p=(location.hash.split('?')[0]||'').replace(/^#\/?/,'');const v=p==='licences'?'licences':p==='contact'?'contact':p==='paiement'?'pay':'home';
+ ['home','licences','contact','pay'].forEach(x=>document.getElementById('v-'+x).hidden=x!==v);
+ if(v==='licences')lcards();if(v==='pay'){const q=qs();if(q.get('beat'))document.getElementById('pb').value=q.get('beat');if(q.get('lic'))document.getElementById('pl').value=q.get('lic');pay()}
+ if(v==='home'){if(p==='beats')setTimeout(()=>document.getElementById('beats').scrollIntoView({behavior:'smooth'}),30)}else window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+document.getElementById('cf').onsubmit=e=>{e.preventDefault();const n=cn.value,m=ce.value,t=cm.value;location.href=`mailto:${MAIL}?subject=${encodeURIComponent('Message de '+n)}&body=${encodeURIComponent(t+'\n\n'+n+' ('+m+')')}`};
 load();
 </script></body></html>
