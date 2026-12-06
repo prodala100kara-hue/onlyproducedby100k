@@ -24,3 +24,9 @@ button,.btn{background:#ffd400;color:#000;border:0;border-radius:8px;padding:10p
 .form{display:grid;gap:10px;max-width:520px}.sum{display:grid;gap:12px;max-width:520px}.sum label{display:grid;gap:6px}.tot{font-size:22px}.tot b{color:#ffd400}.steps{padding-left:20px;margin:0}.warn{color:#ffb86b}
 .btn.pp{background:#ffc439;font-size:18px}
 #v-pay.auto .steps,#v-pay.auto #paid{display:none}
+
+mark.todo{background:#ffd400;color:#000;padding:0 3px;border-radius:3px}
+.tw{overflow-x:auto}.lt{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}.lt th,.lt td{border:1px solid #2a2a35;padding:8px 10px;text-align:left;vertical-align:top}.lt thead th{color:#ffd400}.lt tbody th{color:#bbb;font-weight:600;width:24%}
+.legal{padding-left:20px;line-height:1.55;color:#ccc}.legalp h3{margin:18px 0 4px}.legalp p{line-height:1.6;color:#ccc;margin:0}
+.rb{display:flex;gap:10px;align-items:flex-start;background:#14141b;border:1px solid #2a2a35;border-radius:10px;padding:12px;max-width:520px;font-size:14px;line-height:1.45;color:#ddd}.rb input{margin-top:3px;width:18px;height:18px;flex:none}
+#pp.off{opacity:.35;pointer-events:none;filter:grayscale(1)}
